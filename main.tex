@@ -1,0 +1,3105 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{algorithm}
+\usepackage{ragged2e}
+\usepackage{algpseudocode}
+% Page setup
+\geometry{left=1in,right=1in,top=1in,bottom=1in}
+\setstretch{1.2}
+
+% Code Style (C/C++)
+\lstset{
+    language=C++,
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\tiny,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    breaklines=true,
+    frame=single
+}
+
+\begin{document}
+
+% ---------------- TITLE PAGE ----------------
+\thispagestyle{empty}
+
+\begin{center}
+
+\textbf{A}\\[0.5cm]
+
+{\Large \textbf{Laboratory Report}}\\[0.5cm]
+\textbf{on}\\[0.2cm]
+{\large \textbf{Design and analysis Algorithms (PCCS-623)}}\\[1.5cm]
+
+\textbf{Submitted By:}\\[0.2cm]
+{\large \textbf{Priyanshu Anand}}\\[0.25cm]
+{\large Registration No.: 2341041}\\[1cm]
+
+\textbf{Submitted To:}\\[0.2cm]
+{\large \textbf{Dr. Amar Nath}}\\
+{\large Assistant Professor}\\[2cm]
+
+\includegraphics[width=4cm]{logo.jpg}\\[1cm]
+
+{\Large \textbf{Department of Computer Science and Engineering}}\\[0.25cm]
+{\Large \textbf{Sant Longowal Institute of Engineering and Technology, Longowal}}\\[0.25cm]
+{\large (Deemed-to-be-University under MoE, Government of India)}\\[1cm]
+
+\end{center}
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% --------------------------------------------------------
+% -------------------- EXPERIMENT 1 -----------------------
+% --------------------------------------------------------
+
+\chapter{Experiment 1: Linear Search}
+\justify
+\section*{Problem Statement}
+To Write program that performs a Linear Search on a given list of elements to find a specified key element and report its position if found.
+
+\section*{Description}
+Linear Search is a simple searching technique that is used to find a specific element in a list of data. 
+In this method, each element of the list is examined sequentially, starting from the first element, until the desired element is found, or the entire list has been traversed.
+If the key element matches any element in the list, the search is considered successful and the position of the element is returned. 
+If the search reaches the end of the list without finding the key, the element is declared to be not present.
+Linear Search does not require the data to be sorted and is easy to implement. 
+However, it is less efficient for large datasets because, in the worst case, it may require checking all elements.
+
+\noindent
+\textbf{Time Complexity:} $O(n)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+
+\section*{Algorithm}
+
+
+\begin{algorithm}[H]
+\caption{Linear Search Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read the number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Read the element to be searched $key$
+\For{$i = 1$ to $n$}
+    \If{$A[i] = key$}
+        \State Display ``Element found at position $i$''
+        \State Stop
+    \EndIf
+\EndFor
+\State Display ``Element not found''
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Linear Search
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, key;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    cout << "Enter elements: ";
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    for(int i = 0; i < n; i++) {
+        if(arr[i] == key) {
+            cout << "Element found at index " << i;
+            return 0;
+        }
+    }
+
+    cout << "Element not found";
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Linear output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Linear Search: Priyanshu anand  Laptop}
+\end{center}
+
+\section*{Viva Questions and Answers}
+\begin{enumerate}
+    \item Why is Linear Search preferred for small datasets even though it has higher time complexity?
+
+\textbf{Answer:}
+Linear Search is preferred for small datasets because it has very low overhead, is easy to implement, and does not require the data to be sorted. For small values of n, the actual execution time is often negligible compared to more complex algorithms like Binary Search, which require sorting and additional logic.
+
+    \item 4. Why is Linear Search preferred over Binary Search in linked lists ?
+
+\textbf{Answer:}
+Linear Search is preferred in linked lists because linked lists do not support random access to elements. Binary Search requires direct access to the middle element, which is not possible in a linked list without traversing it sequentially. Since elements in a linked list can only be accessed one by one, Linear Search becomes the natural and efficient searching technique for this data structure.
+
+    \item Explain why Linear Search does not require the array to be sorted, unlike Binary Search.
+
+\textbf{Answer:}
+Linear Search checks elements sequentially, one by one, without relying on any ordering property.
+Binary Search, on the other hand, divides the search space based on ordering; therefore, it requires sorted data. Since Linear Search makes no assumptions about order, it works on both sorted and unsorted arrays.
+
+    \item What is the worst-case scenario for Linear Search, and when does it occur?
+
+\textbf{Answer:}
+The worst-case scenario occurs when:
+
+The element is not present in the array, or The element is present at the last position. In both cases, all n elements must be compared, resulting in a time complexity of O(n).
+
+    \item Can Linear Search be applied to data structures other than arrays? Justify your answer.
+
+\textbf{Answer:}
+Yes, Linear Search can be applied to any sequential data structure, such as:
+Linked Lists; Stacks; Queues; Files
+
+        \item Why is Linear Search suitable for real-time systems?
+
+\textbf{Answer:}
+Linear Search is suitable for real-time systems because it has a simple and predictable execution flow with no recursion or complex control structures. It uses minimal memory and performs a fixed sequence of operations, making its behavior easy to analyze and control. This predictability is crucial in real-time and embedded systems where timing constraints are strict.\end{enumerate}
+
+\newpage
+
+% --------------------------------------------------------
+% ---------------- OTHER EXPERIMENTS ----------------------
+% --------------------------------------------------------
+
+\chapter{Experiment 2: Binary Search}
+\justify
+
+\section*{Problem Statement}
+To write a program that performs a Binary Search on a given list of sorted elements to find a specified key element and report its position if found.
+
+\section*{Description}
+Binary Search is an efficient searching technique used to find a specific element in a sorted list of data.
+In this method, the search space is repeatedly divided into two halves by comparing the key element with the middle element of the list.
+If the key matches the middle element, the search is successful.
+If the key is smaller than the middle element, the search continues in the left half; otherwise, it continues in the right half.
+This process continues until the element is found or the search space becomes empty.Binary Search significantly reduces the number of comparisons compared to Linear Search.
+However, it requires the data to be sorted before performing the search.
+
+\noindent
+\textbf{Time Complexity:} $O(\log n)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Binary Search Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read the number of elements $n$
+\State Read sorted array elements $A[1 \ldots n]$
+\State Read the element to be searched $key$
+\State Set $low = 1$, $high = n$
+\While{$low \leq high$}
+    \State $mid = \frac{low + high}{2}$
+    \If{$A[mid] = key$}
+        \State Display ``Element found at position $mid$''
+        \State Stop
+    \ElsIf{$key < A[mid]$}
+        \State $high = mid - 1$
+    \Else
+        \State $low = mid + 1$
+    \EndIf
+\EndWhile
+\State Display ``Element not found''
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Binary Search
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, key;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+    cout << "Enter sorted elements: ";
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    int low = 0, high = n - 1;
+
+    while(low <= high) {
+        int mid = (low + high) / 2;
+
+        if(arr[mid] == key) {
+            cout << "Element found at index " << mid;
+            return 0;
+        }
+        else if(arr[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    cout << "Element not found";
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Binary Output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Binary Search: Priyanshu Anand Laptop }
+\end{center}
+
+\section*{Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Binary Search faster than Linear Search?
+
+\textbf{Answer:}
+Binary Search reduces the search space by half at every step, resulting in a logarithmic time complexity $O(\log n)$.
+Linear Search checks elements one by one, leading to $O(n)$ time complexity.
+Hence, Binary Search is much faster for large datasets.
+
+\item Why must the array be sorted before performing Binary Search?
+
+\textbf{Answer:}
+Binary Search works by comparing the key element with the middle element and deciding which half to search next.
+This decision is only possible when the data is sorted.
+Without sorting, Binary Search cannot correctly eliminate half of the search space.
+
+\item What is the best-case time complexity of Binary Search?
+
+\textbf{Answer:}
+The best-case time complexity of Binary Search is $O(1)$.
+This occurs when the key element is located at the middle position of the array in the first comparison.
+
+\item What is the worst-case time complexity of Binary Search?
+
+\textbf{Answer:}
+The worst-case time complexity of Binary Search is $O(\log n)$.
+This occurs when the element is found after repeatedly dividing the array or when the element is not present.
+
+\item Can Binary Search be applied to data structures other than arrays?
+
+\textbf{Answer:}
+Binary Search can be applied to data structures that support efficient random access, such as arrays.
+It is not efficient for linked lists because accessing the middle element takes linear time.
+
+\end{enumerate}
+
+...
+
+\chapter{Experiment 3: Bubble Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Bubble Sort technique and displays the sorted list.
+
+\section*{Description}
+Bubble Sort is a simple comparison-based sorting algorithm.
+In this method, adjacent elements are compared pairwise, and they are swapped if they are in the wrong order.
+This process is repeated for multiple passes through the list until no more swaps are required, indicating that the list is sorted.During each pass, the largest element in the unsorted portion of the array gradually moves (or “bubbles”) to its correct position at the end of the array.
+Although Bubble Sort is easy to understand and implement, it is inefficient for large datasets due to its high time complexity.
+
+\noindent
+\textbf{Time Complexity:} $O(n^2)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Bubble Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read the number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\For{$i = 1$ to $n - 1$}
+    \For{$j = 1$ to $n - i$}
+        \If{$A[j] > A[j+1]$}
+            \State Swap $A[j]$ and $A[j+1]$
+        \EndIf
+    \EndFor
+\EndFor
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Bubble Sort
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter size: ";
+    cin >> n;
+
+    int arr[n];
+    cout << "Enter elements: ";
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    for(int i = 0; i < n-1; i++) {
+        for(int j = 0; j < n-i-1; j++) {
+            if(arr[j] > arr[j+1])
+                swap(arr[j], arr[j+1]);
+        }
+    }
+
+    cout << "Sorted array: ";
+    for(int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Bubble sort output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Bubble Sort: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Bubble Sort rarely used in practical applications despite its simplicity?
+
+\textbf{Answer:}
+Bubble Sort is rarely used in practical applications because of its poor time complexity of $O(n^2)$.
+For large datasets, the number of comparisons and swaps becomes very high, leading to slow performance.
+More efficient algorithms like Merge Sort and Quick Sort are preferred in real-world applications.
+
+\item How does the number of passes in Bubble Sort relate to the position of the largest element?
+
+\textbf{Answer:}
+In Bubble Sort, after each pass, the largest unsorted element moves to its correct position at the end of the array.
+Therefore, after the first pass, the largest element is placed correctly, after the second pass the second largest element is placed, and so on.
+
+\item Explain why Bubble Sort is considered a comparison-based sorting algorithm.
+
+\textbf{Answer:}
+Bubble Sort is a comparison-based sorting algorithm because it repeatedly compares adjacent elements to determine their order.
+Decisions to swap elements are made solely based on comparison operations, without using any additional information about the data.
+
+\item How does an optimized Bubble Sort improve performance compared to the basic version?
+
+\textbf{Answer:}
+An optimized Bubble Sort uses a flag to check whether any swaps occurred during a pass.
+If no swaps occur, the algorithm terminates early, indicating that the array is already sorted.
+This optimization improves the best-case time complexity to $O(n)$.
+
+\item Why is Bubble Sort unsuitable for large datasets even after optimization?
+
+\textbf{Answer:}
+Even after optimization, Bubble Sort has a worst-case and average-case time complexity of $O(n^2)$.
+For large datasets, this results in excessive comparisons and swaps, making it significantly slower than more advanced sorting algorithms.
+
+\end{enumerate}
+
+   
+...
+
+\chapter{Experiment 4: Merge Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Merge Sort technique and displays the sorted list.
+
+\section*{Description}
+Merge Sort is an efficient, comparison-based sorting algorithm that follows the divide-and-conquer strategy.
+The array is recursively divided into smaller subarrays until each subarray contains a single element.
+These subarrays are then merged in a sorted manner to form larger sorted subarrays, eventually producing a completely sorted array.Merge Sort provides consistent performance for all input cases and is widely used for sorting large datasets.
+However, it requires additional memory for merging the subarrays, which increases its space complexity.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n \log n)$ \\
+Average Case: $O(n \log n)$ \\
+Worst Case: $O(n \log n)$ \\
+\textbf{Space Complexity:} $O(n)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Merge Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read the number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Call \texttt{mergeSort(A, 0, n-1)}
+
+\Procedure{mergeSort}{$A, low, high$}
+    \If{$low < high$}
+        \State $mid \leftarrow low + (high - low)/2$
+        \State \texttt{mergeSort(A, low, mid)}
+        \State \texttt{mergeSort(A, mid+1, high)}
+        \State Merge the two sorted subarrays
+    \EndIf
+\EndProcedure
+
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Merge Sort
+#include <iostream>
+using namespace std;
+
+void merge(int arr[], int l, int m, int r) {
+    int n1 = m - l + 1, n2 = r - m;
+    int L[n1], R[n2];
+
+    for(int i = 0; i < n1; i++) L[i] = arr[l+i];
+    for(int j = 0; j < n2; j++) R[j] = arr[m+1+j];
+
+    int i = 0, j = 0, k = l;
+
+    while(i < n1 && j < n2) {
+        if(L[i] <= R[j]) arr[k++] = L[i++];
+        else arr[k++] = R[j++];
+    }
+
+    while(i < n1) arr[k++] = L[i++];
+    while(j < n2) arr[k++] = R[j++];
+}
+
+void mergeSort(int arr[], int l, int r) {
+    if(l < r) {
+        int m = (l+r)/2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m+1, r);
+        merge(arr, l, m, r);
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int arr[n];
+    for(int i = 0; i < n; i++) cin >> arr[i];
+
+    mergeSort(arr, 0, n-1);
+
+    cout << "Sorted array: ";
+    for(int i = 0; i < n; i++) cout << arr[i] << " ";
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{merg sort output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Merge Sort: priyanshu anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why does Merge Sort have the same time complexity in best, average, and worst cases?
+
+\textbf{Answer:}
+Merge Sort always divides the array into two halves regardless of the input order.
+At every level of division, all elements are merged in linear time.
+Therefore, the total time complexity remains $O(n \log n)$ in all cases.
+
+\item How does the divide-and-conquer strategy affect the efficiency of Merge Sort?
+
+\textbf{Answer:}
+Merge Sort uses the divide-and-conquer strategy by breaking the problem into smaller subproblems.
+Each subproblem is easier to solve, and their results are combined efficiently.
+This systematic division ensures predictable and efficient performance.
+
+\item Why is the space complexity of Merge Sort considered a drawback?
+
+\textbf{Answer:}
+Merge Sort requires additional memory to store temporary arrays during the merge process.
+For large datasets, this extra memory usage becomes significant, making it less suitable for memory-constrained systems.
+
+\item Under what conditions is Merge Sort preferred over Quick Sort?
+
+\textbf{Answer:}
+Merge Sort is preferred when stable sorting is required and when worst-case performance must be guaranteed.
+It is also preferred for linked lists and external sorting, where its predictable performance is an advantage.
+
+\item Explain how Merge Sort maintains stability during sorting.
+
+\textbf{Answer:}
+During merging, when two elements have equal values, the element from the left subarray is chosen first.
+This preserves the original order of equal elements, ensuring stability throughout the sorting process.
+
+\item How does recursion depth impact the performance of Merge Sort?
+
+\textbf{Answer:}
+The recursion depth of Merge Sort is $\log n$, which limits the number of recursive calls.
+This controlled depth prevents stack overflow for reasonable input sizes and contributes to efficient execution.
+\end{enumerate}
+
+
+
+...
+
+\chapter{Experiment 5: Quick Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Quick Sort technique and displays the sorted list.
+
+\section*{Description}
+Quick Sort is an efficient comparison-based sorting algorithm that follows the divide-and-conquer approach.
+The algorithm selects a pivot element and partitions the array such that elements smaller than the pivot are placed on its left and elements greater than the pivot are placed on its right.
+This process is recursively applied to the left and right subarrays until the entire array is sorted.
+Quick Sort is generally faster in practice due to better cache performance and reduced memory usage.
+However, its performance depends heavily on the choice of the pivot element.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n \log n)$ \\
+Average Case: $O(n \log n)$ \\
+Worst Case: $O(n^2)$ \\
+\textbf{Space Complexity:} $O(\log n)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Quick Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Call \texttt{quickSort(A, 0, n-1)}
+
+\Procedure{quickSort}{$A, low, high$}
+    \If{$low < high$}
+        \State Select pivot element
+        \State Partition the array around the pivot
+        \State Obtain pivot position $p$
+        \State \texttt{quickSort(A, low, p-1)}
+        \State \texttt{quickSort(A, p+1, high)}
+    \EndIf
+\EndProcedure
+
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Quick Sort
+#include <iostream>
+using namespace std;
+
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+
+    for(int j = low; j < high; j++) {
+        if(arr[j] < pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i+1], arr[high]);
+    return i + 1;
+}
+
+void quickSort(int arr[], int low, int high) {
+    if(low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi-1);
+        quickSort(arr, pi+1, high);
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int arr[n];
+    for(int i = 0; i < n; i++) cin >> arr[i];
+
+    quickSort(arr, 0, n-1);
+
+    cout << "Sorted array: ";
+    for(int i = 0; i < n; i++) cout << arr[i] << " ";
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Quick sort output.jpeg}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Quick Sort: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why does Quick Sort have better cache performance compared to Merge Sort?
+
+\textbf{Answer:}
+Quick Sort works mostly on contiguous memory locations and performs sorting in place.
+This improves cache locality and reduces memory access time.
+Merge Sort uses extra memory and frequent copying, which results in more cache misses.
+
+\item Explain the recurrence relation of Quick Sort and derive its average-case complexity.
+
+\textbf{Answer:}
+The recurrence relation of Quick Sort is $T(n) = T(k) + T(n-k-1) + O(n)$, where $k$ is the pivot position.
+In the average case, the pivot divides the array into nearly equal parts.
+Solving this recurrence gives an average-case time complexity of $O(n \log n)$.
+
+\item Why does poor pivot selection degrade the performance of Quick Sort?
+
+\textbf{Answer:}
+If the pivot consistently produces unbalanced partitions, one subarray becomes very large while the other is very small.
+This increases the depth of recursion and number of comparisons.
+As a result, the time complexity degrades to $O(n^2)$.
+
+\item How does randomized Quick Sort improve reliability of performance?
+
+\textbf{Answer:}
+Randomized Quick Sort selects the pivot randomly, reducing the probability of encountering the worst case.
+This makes the algorithm independent of the input order.
+As a result, the expected time complexity remains close to $O(n \log n)$.
+
+\item Why is Quick Sort not suitable for linked lists?
+
+\textbf{Answer:}
+Quick Sort relies heavily on random access for efficient partitioning.
+Linked lists do not support random access, making partitioning inefficient.
+Therefore, Merge Sort is preferred for linked lists.
+
+\item Explain why Quick Sort is considered a divide-and-conquer algorithm.
+
+\textbf{Answer:}
+Quick Sort divides the array into subarrays using a pivot element.
+Each subarray is sorted independently using the same strategy.
+This recursive division and combination follows the divide-and-conquer approach.
+
+\item What factors influence the recursion depth of Quick Sort?
+
+\textbf{Answer:}
+The recursion depth depends on how evenly the pivot divides the array.
+Balanced partitions result in a recursion depth of $O(\log n)$.
+Highly unbalanced partitions increase recursion depth to $O(n)$.
+
+\item Why is Quick Sort preferred in system-level and competitive programming?
+
+\textbf{Answer:}
+Quick Sort has low constant factors, works in place, and has excellent average-case performance.
+These properties make it faster and more memory-efficient in practical implementations.
+Hence, it is widely used in system libraries and competitive programming.
+
+\end{enumerate}
+
+...
+
+\chapter{Experiment 6: Heap Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Heap Sort technique and displays the sorted list.
+
+\section*{Description}
+Heap Sort is an efficient comparison-based sorting algorithm that uses a binary heap data structure.
+In Heap Sort, the array is first converted into a Max Heap, where the largest element is placed at the root.
+The root element is then swapped with the last element of the heap and removed from the heap.
+This process is repeated until all elements are sorted.
+Heap Sort provides guaranteed performance with a consistent time complexity.
+However, it is not a stable sorting algorithm and is generally slower than Quick Sort in practice due to poor cache locality.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n \log n)$ \\
+Average Case: $O(n \log n)$ \\
+Worst Case: $O(n \log n)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Heap Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Build a Max Heap from the array
+
+\Procedure{heapSort}{$A, n$}
+    \For{$i = \lfloor n/2 \rfloor - 1$ down to $0$}
+        \State Heapify subtree rooted at index $i$
+    \EndFor
+    \For{$i = n - 1$ down to $1$}
+        \State Swap $A[0]$ and $A[i]$
+        \State Reduce heap size by 1
+        \State Heapify root element
+    \EndFor
+\EndProcedure
+
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Heap Sort
+#include <iostream>
+using namespace std;
+
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int left = 2*i + 1;
+    int right = 2*i + 2;
+
+    if(left < n && arr[left] > arr[largest])
+        largest = left;
+
+    if(right < n && arr[right] > arr[largest])
+        largest = right;
+
+    if(largest != i) {
+        swap(arr[i], arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(int arr[], int n) {
+    for(int i = n/2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+
+    for(int i = n-1; i >= 0; i--) {
+        swap(arr[0], arr[i]);
+        heapify(arr, i, 0);
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+    for(int i = 0; i < n; i++) cin >> arr[i];
+
+    heapSort(arr, n);
+
+    cout << "Sorted array: ";
+    for(int i = 0; i < n; i++) cout << arr[i] << " ";
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{heap sort output.jpeg}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Heap Sort: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why does Heap Sort guarantee $O(n \log n)$ time complexity regardless of input order?
+
+\textbf{Answer:}
+Heap Sort always performs heap construction followed by repeated heapify operations.
+Building the heap takes $O(n)$ time and each deletion requires $O(\log n)$ time.
+Since these operations are independent of the initial arrangement of data, the time complexity remains $O(n \log n)$ in all cases.
+
+\item Explain why Heap Sort does not benefit from already sorted input.
+
+\textbf{Answer:}
+Heap Sort first converts the input array into a heap structure without considering its initial order.
+Even if the array is already sorted, heap construction and heapify operations are still performed.
+Therefore, the time complexity remains unchanged.
+
+\item Why is Heap Sort classified as an in-place algorithm despite using recursion?
+
+\textbf{Answer:}
+Heap Sort rearranges elements within the original array and does not allocate additional memory proportional to input size.
+The recursion depth is limited and does not grow with input size significantly.
+Hence, the space complexity is considered $O(1)$.
+
+\item How does Heap Sort differ from Quick Sort in terms of worst-case guarantees?
+
+\textbf{Answer:}
+Heap Sort guarantees $O(n \log n)$ time complexity in the worst case.
+Quick Sort, although faster on average, can degrade to $O(n^2)$ in the worst case.
+This makes Heap Sort more reliable when worst-case performance is critical.
+
+\item Why is Heap Sort not preferred when stability is required?
+
+\textbf{Answer:}
+Heap Sort does not preserve the relative order of elements with equal keys.
+During heapify and swapping operations, duplicate elements may change their original positions.
+Hence, Heap Sort is not stable.
+\end{enumerate}
+
+...
+
+\chapter{Experiment 7: Bucket Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Bucket Sort technique and displays the sorted list.
+
+\section*{Description}
+Bucket Sort is a distribution-based sorting algorithm that works by distributing elements into a number of buckets,
+sorting each bucket individually, and then concatenating the sorted buckets to obtain the final sorted list.
+It is particularly efficient when the input data is uniformly distributed over a known range.
+Unlike comparison-based sorting algorithms, Bucket Sort leverages the distribution of data to achieve faster performance.
+However, its efficiency depends heavily on the input distribution and the number of buckets used.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n + k)$ \\
+Average Case: $O(n + k)$ \\
+Worst Case: $O(n^2)$ \\
+\textbf{Space Complexity:} $O(n + k)$  
+(where $k$ is the number of buckets)
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Bucket Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Create $k$ empty buckets
+\For{each element in array}
+    \State Insert element into appropriate bucket
+\EndFor
+\For{each bucket}
+    \State Sort the bucket using a suitable sorting algorithm
+\EndFor
+\State Concatenate all buckets into the original array
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Bucket Sort
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+void bucketSort(float arr[], int n) {
+    int bucketCount = 10;
+
+    // Create buckets
+    vector<float> buckets[bucketCount];
+
+    // Put array elements into buckets
+    for (int i = 0; i < n; i++) {
+        int index = arr[i] * bucketCount;
+        buckets[index].push_back(arr[i]);
+    }
+
+    // Sort individual buckets
+    for (int i = 0; i < bucketCount; i++) {
+        sort(buckets[i].begin(), buckets[i].end());
+    }
+
+    // Concatenate all buckets into arr[]
+    int index = 0;
+    for (int i = 0; i < bucketCount; i++) {
+        for (float value : buckets[i]) {
+            arr[index++] = value;
+        }
+    }
+}
+
+int main() {
+    int n;
+    float arr[20];
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter " << n << " elements (between 0 and 1):" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    bucketSort(arr, n);
+
+    cout << "Sorted array:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Bucket soert output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Bucket Sort: priyanshu anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Bucket Sort not considered a comparison-based sorting algorithm?
+
+\textbf{Answer:}
+Bucket Sort distributes elements into buckets based on their values rather than comparing elements with each other.
+The primary sorting mechanism relies on data distribution, not comparisons, unlike Quick Sort or Heap Sort.
+
+\item Under what conditions does Bucket Sort outperform Quick Sort and Heap Sort?
+
+\textbf{Answer:}
+Bucket Sort outperforms comparison-based algorithms when the input data is uniformly distributed over a known range.
+In such cases, each bucket contains few elements, leading to near-linear time complexity.
+
+\item Why does Bucket Sort degrade to $O(n^2)$ in the worst case?
+
+\textbf{Answer:}
+If all elements fall into a single bucket, that bucket must be sorted using a comparison-based algorithm.
+This results in quadratic time complexity, similar to Bubble or Insertion Sort.
+
+\item Compare Bucket Sort and Counting Sort.
+
+\textbf{Answer:}
+Bucket Sort works with floating-point or continuous data and distributes elements into ranges.
+Counting Sort works only with discrete integers and requires knowledge of the maximum value.
+Counting Sort uses frequency counting, while Bucket Sort uses value-based distribution.
+
+\item Compare Bucket Sort and Radix Sort in terms of use cases.
+
+\textbf{Answer:}
+Bucket Sort is suitable for uniformly distributed data within a fixed range.
+Radix Sort is suitable for integers or strings with fixed-length keys.
+Radix Sort does not depend on distribution but on digit processing.
+
+
+\end{enumerate}
+
+...
+
+\chapter{Experiment 8: Radix Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of integers using the Radix Sort technique and displays the sorted list.
+
+\section*{Description}
+Radix Sort is a non-comparison-based sorting algorithm that sorts data by processing individual digits of numbers.
+It sorts the elements digit by digit, starting from the least significant digit (LSD) to the most significant digit (MSD),
+using a stable intermediate sorting algorithm such as Counting Sort.
+Unlike comparison-based algorithms like Quick Sort and Heap Sort, Radix Sort does not compare elements directly.
+Its performance depends on the number of digits in the input values rather than the number of elements.
+Radix Sort is especially effective for sorting large datasets of integers with fixed-length keys.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(d(n + k))$ \\
+Average Case: $O(d(n + k))$ \\
+Worst Case: $O(d(n + k))$ \\
+\textbf{Space Complexity:} $O(n + k)$  
+(where $d$ is the number of digits and $k$ is the base, typically 10)
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Radix Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Find the maximum element to determine number of digits
+\For{each digit position from least significant to most significant}
+    \State Perform stable Counting Sort based on current digit
+\EndFor
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Radix Sort
+#include <iostream>
+using namespace std;
+
+int getMax(int arr[], int n) {
+    int maxVal = arr[0];
+    for (int i = 1; i < n; i++)
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+    return maxVal;
+}
+
+void countingSort(int arr[], int n, int exp) {
+    int* output = new int[n];   // dynamic array
+    int count[10] = {0};
+
+    // Store count of occurrences
+    for (int i = 0; i < n; i++)
+        count[(arr[i] / exp) % 10]++;
+
+    // Change count[i] so that it contains actual position
+    for (int i = 1; i < 10; i++)
+        count[i] += count[i - 1];
+
+    // Build the output array (stable sort)
+    for (int i = n - 1; i >= 0; i--) {
+        output[count[(arr[i] / exp) % 10] - 1] = arr[i];
+        count[(arr[i] / exp) % 10]--;
+    }
+
+    // Copy output to arr[]
+    for (int i = 0; i < n; i++)
+        arr[i] = output[i];
+
+    delete[] output;
+}
+
+void radixSort(int arr[], int n) {
+    int maxVal = getMax(arr, n);
+
+    for (int exp = 1; maxVal / exp > 0; exp *= 10)
+        countingSort(arr, n, exp);
+}
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int* arr = new int[n];
+
+    cout << "Enter " << n << " elements:" << endl;
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    radixSort(arr, n);
+
+    cout << "Sorted array:" << endl;
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    delete[] arr;
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{radix sort output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Radix Sort: Priyanshu anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Radix Sort classified as a non-comparison-based sorting algorithm?
+
+\textbf{Answer:}
+Radix Sort does not compare elements directly with each other.
+Instead, it sorts elements by processing individual digits using a counting-based technique, which eliminates the need for comparison operations.
+
+\item Why is stability a mandatory requirement in Radix Sort?
+
+\textbf{Answer:}
+Radix Sort processes digits from the least significant digit to the most significant digit.
+If the sorting algorithm used at each digit is not stable, the relative order of elements with the same digit value may change, resulting in incorrect final sorting.
+
+\item Compare Radix Sort and Quick Sort in terms of performance guarantees.
+
+\textbf{Answer:}
+Radix Sort offers predictable performance with time complexity $O(d(n+k))$ for fixed-length keys.
+Quick Sort is usually faster in practice but has a worst-case time complexity of $O(n^2)$.
+Radix Sort avoids worst-case degradation for suitable datasets.
+
+\item Under what conditions does Radix Sort outperform comparison-based algorithms like Heap Sort?
+
+\textbf{Answer:}
+Radix Sort outperforms Heap Sort when sorting large datasets of integers with a small and fixed number of digits.
+Heap Sort always performs $O(n \log n)$ comparisons, while Radix Sort avoids comparisons entirely.
+
+\item Why is Radix Sort not preferred as a general-purpose sorting algorithm?
+
+\textbf{Answer:}
+Radix Sort requires prior knowledge of the data type, digit length, and base.
+General-purpose algorithms such as Quick Sort and Merge Sort are more flexible and perform efficiently across different types of data and distributions.
+
+\end{enumerate}
+
+...
+
+\chapter{Experiment 9: Counting Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of integers using the Counting Sort technique and displays the sorted list.
+
+\section*{Description}
+Counting Sort is a non-comparison-based sorting algorithm that sorts elements by counting the frequency of each distinct value.
+It works by determining how many times each value occurs in the input array and then using this information to place the elements directly into their correct positions.
+Counting Sort is highly efficient when the range of input values is small compared to the number of elements.
+Unlike comparison-based algorithms such as Quick Sort and Heap Sort, Counting Sort does not rely on element comparisons.
+However, it requires additional memory proportional to the range of input values, which limits its applicability.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n + k)$ \\
+Average Case: $O(n + k)$ \\
+Worst Case: $O(n + k)$ \\
+
+\textbf{Space Complexity:} $O(n + k)$  
+(where $k$ is the range of input values)
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Counting Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\State Find the maximum value $k$ in the array
+\State Create a count array of size $k + 1$ and initialize with zero
+\For{each element in the input array}
+    \State Increment count of that element
+\EndFor
+\State Modify the count array to store cumulative counts
+\For{each element in the input array (from right to left)}
+    \State Place element in correct position in output array
+\EndFor
+\State Copy output array back to original array
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Counting Sort
+#include <iostream>
+using namespace std;
+
+void countingSort(int arr[], int n) {
+    int maxVal = arr[0];
+
+    // Find maximum element
+    for (int i = 1; i < n; i++)
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+
+    // Create count array
+    int* count = new int[maxVal + 1];
+    int* output = new int[n];
+
+    // Initialize count array
+    for (int i = 0; i <= maxVal; i++)
+        count[i] = 0;
+
+    // Store frequency of each element
+    for (int i = 0; i < n; i++)
+        count[arr[i]]++;
+
+    // Modify count array to store cumulative count
+    for (int i = 1; i <= maxVal; i++)
+        count[i] += count[i - 1];
+
+    // Build output array (stable sorting)
+    for (int i = n - 1; i >= 0; i--) {
+        output[count[arr[i]] - 1] = arr[i];
+        count[arr[i]]--;
+    }
+
+    // Copy sorted elements back to original array
+    for (int i = 0; i < n; i++)
+        arr[i] = output[i];
+
+    delete[] count;
+    delete[] output;
+}
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int* arr = new int[n];
+
+    cout << "Enter " << n << " elements:" << endl;
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    countingSort(arr, n);
+
+    cout << "Sorted array:" << endl;
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    delete[] arr;
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Counting sort output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Counting Sort: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Counting Sort classified as a non-comparison-based sorting algorithm?
+
+\textbf{Answer:}
+Counting Sort does not compare elements with each other.
+Instead, it determines the position of each element based on its frequency count, eliminating the need for comparisons.
+
+\item Under what conditions does Counting Sort outperform Quick Sort and Heap Sort?
+
+\textbf{Answer:}
+Counting Sort outperforms comparison-based algorithms when the range of input values is small compared to the number of elements.
+In such cases, it runs in linear time $O(n + k)$.
+
+\item Why does Counting Sort require additional memory?
+
+\textbf{Answer:}
+Counting Sort uses an auxiliary count array whose size depends on the maximum value in the input.
+This additional memory requirement leads to a space complexity of $O(n + k)$.
+
+\item Why is Counting Sort considered a stable sorting algorithm?
+
+\textbf{Answer:}
+Counting Sort preserves the relative order of equal elements by processing the input array from right to left when building the output array.
+This ensures stability.
+
+\item Why is Counting Sort not suitable as a general-purpose sorting algorithm?
+
+\textbf{Answer:}
+Counting Sort is inefficient when the range of input values is very large.
+In such cases, the memory overhead becomes excessive, making comparison-based algorithms more practical.
+
+\end{enumerate}
+...
+
+\chapter{Experiment 10: Selection Sort}
+\justify
+
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Selection Sort technique and displays the sorted list.
+
+\section*{Description}
+Selection Sort is a simple comparison-based sorting algorithm.
+In this algorithm, the array is divided into two parts: a sorted part and an unsorted part.
+The algorithm repeatedly selects the minimum element from the unsorted part and places it at the beginning of the sorted part.
+Selection Sort performs a fixed number of comparisons regardless of the initial order of elements.
+Although it is easy to understand and implement, it is inefficient for large datasets due to its quadratic time complexity.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n^2)$ \\
+Average Case: $O(n^2)$ \\
+Worst Case: $O(n^2)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Selection Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\For{$i = 0$ to $n - 2$}
+    \State Set $min = i$
+    \For{$j = i + 1$ to $n - 1$}
+        \If{$A[j] < A[min]$}
+            \State $min = j$
+        \EndIf
+    \EndFor
+    \State Swap $A[i]$ and $A[min]$
+\EndFor
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Selection Sort
+#include <iostream>
+using namespace std;
+
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+
+        // Find index of minimum element
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex])
+                minIndex = j;
+        }
+
+        // Swap if minimum is not at current position
+        if (minIndex != i) {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+}
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int* arr = new int[n];
+
+    cout << "Enter " << n << " elements:" << endl;
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    selectionSort(arr, n);
+
+    cout << "Sorted array:" << endl;
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    delete[] arr;
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Selection sort Output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Selection Sort: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why does Selection Sort perform the same number of comparisons in best, average, and worst cases?
+
+\textbf{Answer:}
+Selection Sort always searches the entire unsorted portion of the array to find the minimum element.
+This behavior does not depend on the initial order of elements.
+As a result, the number of comparisons remains fixed, leading to $O(n^2)$ time complexity in all cases.
+
+\item Explain why Selection Sort minimizes the number of swap operations.
+
+\textbf{Answer:}
+Selection Sort performs only one swap per iteration after finding the minimum element.
+Since there are $n-1$ iterations, the maximum number of swaps is $n-1$.
+This makes Selection Sort suitable when swap operations are expensive.
+
+\item Why does Selection Sort fail to take advantage of already sorted input?
+
+\textbf{Answer:}
+Selection Sort does not check whether the array is already sorted.
+It still scans the remaining unsorted elements in each iteration to find the minimum.
+Therefore, no optimization is achieved even if the input is already sorted.
+
+\item Why is Selection Sort classified as an unstable sorting algorithm?
+
+\textbf{Answer:}
+During swapping, Selection Sort may move an element ahead of another element with the same value.
+This changes the relative order of duplicate elements.
+Hence, Selection Sort does not preserve stability.
+
+\item Compare Selection Sort and Insertion Sort in terms of adaptability.
+
+\textbf{Answer:}
+Selection Sort is not adaptive because its performance does not improve for partially sorted data.
+Insertion Sort is adaptive and performs efficiently when the input is nearly sorted.
+Therefore, Insertion Sort is generally preferred for such cases.
+
+\end{enumerate}
+
+...
+
+\chapter{Experiment 11: Insertion Sort}
+\justify
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Insertion Sort technique and displays the sorted list.
+
+\section*{Description}
+Insertion Sort is a simple comparison-based sorting algorithm that builds the final sorted array one element at a time.
+The algorithm works in a manner similar to sorting playing cards in hand.
+Each new element is compared with the already sorted elements and inserted into its correct position.
+Insertion Sort is efficient for small datasets and nearly sorted arrays.
+However, it becomes inefficient for large datasets due to its quadratic time complexity.
+
+\noindent
+\textbf{Time Complexity:}  
+Best Case: $O(n)$ \\
+Average Case: $O(n^2)$ \\
+Worst Case: $O(n^2)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Insertion Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[1 \ldots n]$
+\For{$i = 1$ to $n - 1$}
+    \State Set $key = A[i]$
+    \State $j = i - 1$
+    \While{$j \geq 0$ and $A[j] > key$}
+        \State $A[j + 1] = A[j]$
+        \State $j = j - 1$
+    \EndWhile
+    \State $A[j + 1] = key$
+\EndFor
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Insertion Sort
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> arr(n);
+
+    cout << "Enter " << n << " elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    // Insertion Sort
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+
+    cout << "Sorted array:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{inseration sort output.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Insertion Sort: Priyanshu anand  Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Insertion Sort efficient for nearly sorted datasets?
+
+\textbf{Answer:}  
+Insertion Sort performs very few comparisons and shifts when the array is already nearly sorted.  
+In such cases, elements are close to their correct positions, so the inner loop executes only a small number of times, resulting in near-linear time complexity $O(n)$.
+
+\item What is the best-case time complexity of Insertion Sort and when does it occur?
+
+\textbf{Answer:}  
+The best-case time complexity of Insertion Sort is $O(n)$.  
+It occurs when the input array is already sorted, as only one comparison is needed for each element and no shifting is required.
+
+\item Why is Insertion Sort considered a stable sorting algorithm?
+
+\textbf{Answer:}  
+Insertion Sort is stable because it does not change the relative order of elements with equal keys.  
+Equal elements are inserted in the same order in which they appear in the original array.
+
+\item Compare Insertion Sort and Selection Sort in terms of performance.
+
+\textbf{Answer:}  
+Insertion Sort generally performs better than Selection Sort for small or nearly sorted datasets because it minimizes unnecessary comparisons and shifts.  
+Selection Sort always performs $O(n^2)$ comparisons regardless of input order, while Insertion Sort adapts to the input.
+
+\item Why is Insertion Sort preferred for small datasets?
+
+\textbf{Answer:}  
+Insertion Sort has low overhead, is easy to implement, and performs efficiently for small input sizes.  
+For small datasets, its simplicity and cache-friendly behavior often make it faster than more complex sorting algorithms.
+
+\end{enumerate}
+
+
+\item
+
+...
+
+\chapter{Experiment 12: Shell Sort }
+\section*{Problem Statement }
+\section*{Problem Statement}
+To write a program that sorts a given list of elements using the Shell Sort technique and displays the sorted list.
+
+\section*{Description}
+Shell Sort is an improved version of Insertion Sort that works by comparing elements that are far apart.
+It reduces the number of shifts required by allowing the exchange of distant elements.
+The array is first sorted using a large gap, and the gap is gradually reduced until it becomes 1.
+When the gap is 1, the algorithm behaves like Insertion Sort.
+Shell Sort is more efficient than Insertion Sort for medium-sized datasets.
+
+\noindent
+\textbf{Time Complexity:}  \\
+Best Case: $O(n \log n)$ \\
+Average Case: $O(n^{3/2})$ \\
+Worst Case: $O(n^2)$ \\
+\textbf{Space Complexity:} $O(1)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Shell Sort Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array elements $A[0 \ldots n-1]$
+\For{$gap = n/2$ down to $1$}
+    \For{$i = gap$ to $n - 1$}
+        \State Set $temp = A[i]$
+        \State $j = i$
+        \While{$j \geq gap$ and $A[j-gap] > temp$}
+            \State $A[j] = A[j-gap]$
+            \State $j = j - gap$
+        \EndWhile
+        \State $A[j] = temp$
+    \EndFor
+\EndFor
+\State Display the sorted array
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to perform Shell Sort
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, i, j, gap, temp;
+    int arr[50];   // fixed size for simplicity
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements:\n";
+    for (i = 0; i < n; i++)
+        cin >> arr[i];
+
+    for (gap = n / 2; gap > 0; gap = gap / 2) {
+        for (i = gap; i < n; i++) {
+            temp = arr[i];
+            j = i;
+
+            while (j >= gap && arr[j - gap] > temp) {
+                arr[j] = arr[j - gap];
+                j = j - gap;
+            }
+            arr[j] = temp;
+        }
+    }
+
+    cout << "Sorted array:\n";
+    for (i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    return 0;
+}
+
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{Shell sort.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Shell Sort:Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+\begin{enumerate}
+
+\item Why is Shell Sort faster than Insertion Sort?
+
+\textbf{Answer:}
+Shell Sort reduces the number of shifts by allowing comparisons between elements that are far apart.
+This helps move elements closer to their correct position early, improving performance.
+
+\item Is Shell Sort a stable sorting algorithm?
+
+\textbf{Answer:}
+No, Shell Sort is not a stable sorting algorithm because elements may move across equal elements during gap-based sorting.
+
+\item What happens when the gap becomes 1 in Shell Sort?
+
+\textbf{Answer:}
+When the gap becomes 1, Shell Sort behaves exactly like Insertion Sort and completes the final sorting.
+
+\item What is the main disadvantage of Shell Sort?
+
+\textbf{Answer:}
+The main disadvantage is that its time complexity depends on the gap sequence, and it does not guarantee $O(n \log n)$ in all cases.
+
+\item Is Shell Sort an in-place algorithm?
+
+\textbf{Answer:}
+Yes, Shell Sort is an in-place sorting algorithm as it requires only constant extra space.
+
+\end{enumerate}
+
+
+\chapter{Experiment 13: Breadth First Search (BFS)}
+
+\section*{Problem Statement}
+To implement Breadth First Search traversal for a graph and display the traversal order.
+
+\section*{Description}
+Breadth First Search (BFS) is a graph traversal algorithm that explores nodes level by level.
+It uses a queue to visit all neighbors of a node before moving to the next level.
+BFS is commonly used for finding the shortest path in unweighted graphs.
+\textbf{Time Complexity:} $O(V + E)$ \\
+\textbf{Space Complexity:} $O(V)$
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{BFS Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Initialize queue and visited array
+\State Push source node into queue
+\While{queue is not empty}
+    \State Dequeue a node
+    \State Visit the node
+    \For{each adjacent node}
+        \If{not visited}
+            \State Mark visited and enqueue
+        \EndIf
+    \EndFor
+\EndWhile
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+void bfs(int start, vector<vector<int>>& adj, int n) {
+    vector<bool> visited(n, false);
+    queue<int> q;
+
+    q.push(start);
+    visited[start] = true;
+
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        cout << node << " ";
+
+        for (int neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                q.push(neighbor);
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    vector<vector<int>> adj = {
+        {1,2}, {0,3,4}, {0}, {1}, {1}
+    };
+
+    bfs(0, adj, n);
+    return 0;
+}
+\end{lstlisting}
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{bfs.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{BFS traversal Algorithm: priyanshu Anand  Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Compare BFS and DFS in terms of practical applications and performance.
+
+\textbf{Answer:}
+BFS and DFS are both graph traversal algorithms but differ significantly in their behavior and applications.
+BFS explores nodes level by level using a queue, which makes it ideal for finding the shortest path in unweighted graphs such as social networks (e.g., finding the shortest friend connection).
+DFS, on the other hand, explores as deep as possible using recursion or a stack, making it suitable for problems like cycle detection, topological sorting, and solving puzzles (like mazes).
+In terms of performance, both have time complexity $O(V + E)$, but BFS requires more memory due to storing all nodes at the current level.
+
+\item Explain a real-life application of BFS with a detailed example.
+
+\textbf{Answer:}
+One real-life application of BFS is in GPS navigation systems for finding the shortest route when all roads have equal weight.
+For example, in a city map where each road segment is considered equal, BFS can determine the minimum number of turns required to reach a destination.
+It is also used in web crawling, where search engines crawl pages level by level starting from a seed URL.
+
+\item Why is BFS considered optimal for shortest path problems in unweighted graphs?
+
+\textbf{Answer:}
+BFS guarantees the shortest path because it explores all nodes at the current depth before moving deeper.
+This ensures that when a node is first reached, it is through the shortest possible path in terms of number of edges.
+Unlike DFS, which may explore longer paths first, BFS systematically ensures minimal distance.
+
+\item What are the limitations of BFS in practical systems?
+
+\textbf{Answer:}
+BFS requires significant memory because it stores all nodes at the current level in the queue.
+In very large graphs (like social networks with millions of users), this can lead to memory overflow.
+Additionally, BFS is not suitable for weighted graphs because it does not consider edge weights.
+\item How can BFS be optimized for large-scale systems?
+
+\textbf{Answer:}
+BFS can be optimized using techniques such as bidirectional BFS, where the search starts from both source and destination simultaneously, reducing search space.
+Another optimization is using adjacency lists instead of adjacency matrices to reduce memory usage.
+Parallel BFS is also used in distributed systems like graph processing frameworks (e.g., Pregel, GraphX).
+
+\end{enumerate}
+
+\end{enumerate}
+...
+
+\chapter{Experiment 14: Depth First Search (DFS)}
+
+
+\section*{Problem Statement}
+To implement DFS traversal for a graph.
+
+\section*{Description}
+DFS explores a graph by going as deep as possible before backtracking.
+It uses recursion or stack.
+
+\textbf{Time Complexity:} $O(V + E)$ \\
+\textbf{Space Complexity:} $O(V)$
+
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{DFS Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Initialize visited array as false
+\State Call DFS for the starting node
+\State Define DFS(node)
+\State Mark node as visited
+\State Visit (print) the node
+\For{each adjacent node}
+    \If{node is not visited}
+        \State Call DFS(adjacent node)
+    \EndIf
+\EndFor
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(int node, vector<vector<int>>& adj, vector<bool>& visited) {
+    visited[node] = true;
+    cout << node << " ";
+
+    for (int neighbor : adj[node]) {
+        if (!visited[neighbor]) {
+            dfs(neighbor, adj, visited);
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    vector<vector<int>> adj = {
+        {1,2}, {0,3,4}, {0}, {1}, {1}
+    };
+
+    vector<bool> visited(n, false);
+    dfs(0, adj, visited);
+}
+\end{lstlisting}
+\section*{  Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{dfs.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{DFS traversal Algorithm: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Compare DFS with BFS in terms of memory usage and applications.
+
+\textbf{Answer:}
+DFS uses less memory compared to BFS because it only stores the current path in the recursion stack.
+BFS stores all nodes at a level, which can be very large.
+DFS is preferred in applications like backtracking (e.g., Sudoku solving), while BFS is preferred for shortest path problems.
+
+\item Explain a real-world application of DFS.
+
+\textbf{Answer:}
+DFS is widely used in file system traversal, where directories are explored deeply before moving to the next directory.
+It is also used in detecting cycles in dependency graphs, such as in compilers and task scheduling systems.
+
+\item Why is DFS used in topological sorting?
+
+\textbf{Answer:}
+DFS naturally explores dependencies first before processing a node.
+This ensures that all prerequisites of a node are processed before the node itself, which is the key requirement in topological sorting.
+
+\item What are the disadvantages of DFS?
+
+\textbf{Answer:}
+DFS can get stuck in deep paths and may not find the shortest path.
+It can also cause stack overflow in case of deep recursion.
+Additionally, it is not suitable for finding shortest paths in unweighted graphs.
+
+\item How can DFS be implemented iteratively?
+
+\textbf{Answer:}
+DFS can be implemented using an explicit stack instead of recursion.
+This avoids recursion overhead and stack overflow issues, making it suitable for large graphs.
+
+\end{enumerate}
+
+\end{enumerate}
+...
+
+\chapter{Experiment 15: 0/1 Knapsack Problem}
+
+\section*{Problem Statement}
+To maximize profit given weights and values with capacity constraint.
+
+\section*{Description}
+Each item can be either taken or not taken.
+\textbf{Time Complexity:} $O(nW)$ \\
+\textbf{Space Complexity:} $O(nW)$
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{0/1 Knapsack Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of items $n$ and capacity $W$
+\State Read arrays of weights $wt[1 \ldots n]$ and values $val[1 \ldots n]$
+\State Create a DP table $dp[0 \ldots n][0 \ldots W]$ and initialize all values to 0
+
+\For{$i = 1$ to $n$}
+    \For{$w = 0$ to $W$}
+        \If{weight of current item $\leq w$}
+            \State Include the item and compute value
+            \State Exclude the item and compute value
+            \State Store maximum of both in $dp[i][w]$
+        \Else
+            \State Copy value from previous row $dp[i-1][w]$
+        \EndIf
+    \EndFor
+\EndFor
+
+\State Output $dp[n][W]$ as the maximum value
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int knapsack(int W, vector<int>& wt, vector<int>& val, int n) {
+    vector<vector<int>> dp(n+1, vector<int>(W+1, 0));
+
+    for(int i = 1; i <= n; i++){
+        for(int w = 0; w <= W; w++){
+            if(wt[i-1] <= w)
+                dp[i][w] = max(val[i-1] + dp[i-1][w - wt[i-1]], dp[i-1][w]);
+            else
+                dp[i][w] = dp[i-1][w];
+        }
+    }
+    return dp[n][W];
+}
+
+int main() {
+    int n, W;
+
+    cout << "Enter number of items: ";
+    cin >> n;
+
+    vector<int> wt(n), val(n);
+
+    cout << "Enter weights of items:\n";
+    for(int i = 0; i < n; i++) {
+        cin >> wt[i];
+    }
+
+    cout << "Enter values of items:\n";
+    for(int i = 0; i < n; i++) {
+        cin >> val[i];
+    }
+
+    cout << "Enter maximum capacity of knapsack: ";
+    cin >> W;
+
+    int result = knapsack(W, wt, val, n);
+
+    cout << "Maximum value that can be obtained: " << result << endl;
+
+    return 0;
+}
+\end{lstlisting}
+\section*{  Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{0_1Knapsac.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{0/1 KnapSack Problem: Priyanshu Anand Laptop}
+\end{center}
+
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Compare 0/1 Knapsack with Fractional Knapsack.
+
+\textbf{Answer:}
+In 0/1 Knapsack, items cannot be divided; they are either fully taken or not taken.
+In Fractional Knapsack, items can be divided, allowing partial selection.
+Fractional Knapsack can be solved using a greedy approach, while 0/1 Knapsack requires dynamic programming.
+
+\item Explain a real-life application of the 0/1 Knapsack problem.
+
+\textbf{Answer:}
+It is used in resource allocation problems such as selecting projects within a budget, choosing items to maximize value in cargo loading, or memory allocation in operating systems.
+
+\item Why is greedy approach not suitable for 0/1 Knapsack?
+
+\textbf{Answer:}
+Greedy approach fails because locally optimal choices do not guarantee global optimality.
+For example, choosing the highest value-to-weight ratio item may prevent selecting a combination of items that gives a higher total value.
+
+\item What is the significance of dynamic programming in this problem?
+
+\textbf{Answer:}
+Dynamic programming avoids recomputation by storing intermediate results.
+It ensures optimal solutions by considering all possible combinations of items.
+
+\item How can space complexity be optimized?
+
+\textbf{Answer:}
+Space can be reduced from $O(nW)$ to $O(W)$ by using a 1D DP array and iterating backward.
+
+\end{enumerate}
+
+\end{enumerate}
+...
+
+\chapter{Experiment 16: Cycle Detection using BFS}
+
+
+\section*{Problem Statement}
+To check whether a given undirected graph contains a cycle using BFS.
+
+\section*{Description}
+This algorithm uses Breadth First Search to detect cycles in an undirected graph.A cycle exists if a visited node is encountered again that is not the parent.
+\textbf{Time Complexity:} $O(V + E)$
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Cycle Detection using BFS}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of vertices $n$ and edges
+\State Create adjacency list for the graph
+\State Initialize visited array as false for all vertices
+
+\For{each vertex $i$ from $0$ to $n-1$}
+    \If{vertex is not visited}
+        \State Create an empty queue of pairs (node, parent)
+        \State Push $(i, -1)$ into queue
+        \State Mark vertex $i$ as visited
+
+        \While{queue is not empty}
+            \State Remove front element (node, parent)
+            \For{each adjacent node}
+                \If{adjacent node is not visited}
+                    \State Mark it as visited
+                    \State Push (adjacent node, current node) into queue
+                \Else
+                    \If{adjacent node is not parent}
+                        \State Cycle is detected
+                        \State Stop
+                    \EndIf
+                \EndIf
+            \EndFor
+        \EndWhile
+    \EndIf
+\EndFor
+
+\State No cycle found
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+bool isCycle(int n, vector<vector<int>>& adj) {
+    vector<bool> visited(n, false);
+
+    for(int i = 0; i < n; i++){
+        if(!visited[i]){
+            queue<pair<int,int>> q;
+            q.push({i, -1});
+            visited[i] = true;
+
+            while(!q.empty()){
+                int node = q.front().first;
+                int parent = q.front().second;
+                q.pop();
+
+                for(int neighbor : adj[node]){
+                    if(!visited[neighbor]){
+                        visited[neighbor] = true;
+                        q.push({neighbor, node});
+                    }
+                    else if(neighbor != parent){
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+int main() {
+    int n, m;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> m;
+
+    vector<vector<int>> adj(n);
+
+    cout << "Enter edges (u v):\n";
+    for(int i = 0; i < m; i++){
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u); // remove this for directed graph
+    }
+
+    if(isCycle(n, adj))
+        cout << "Cycle Detected\n";
+    else
+        cout << "No Cycle\n";
+
+    return 0;
+}
+\end{lstlisting}
+  Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{cycledetected.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{0/1 KnapSack Problem: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain in detail how BFS detects a cycle in an undirected graph.
+
+\textbf{Answer:}
+In BFS-based cycle detection, we traverse the graph level by level using a queue.
+For each node, we keep track of its parent node. While exploring neighbors, if we encounter a node that has already been visited and is not the parent of the current node, it indicates the presence of a cycle.
+This works because in an undirected graph, each edge is bidirectional, so revisiting the parent is normal, but revisiting any other visited node implies an alternate path, which forms a cycle.
+
+\item Compare BFS and DFS for cycle detection in terms of implementation and efficiency.
+
+\textbf{Answer:}
+Both BFS and DFS can detect cycles in graphs, but they differ in implementation and practical use.
+DFS uses recursion and is often simpler to implement for cycle detection because back edges can be easily identified using recursion stack.
+BFS uses a queue and requires explicit tracking of parent nodes.
+In terms of efficiency, both have the same time complexity $O(V + E)$, but DFS is generally preferred because it is more memory-efficient and conceptually simpler for detecting cycles.
+
+\item Explain a real-life scenario where cycle detection is important.
+
+\textbf{Answer:}
+Cycle detection is crucial in systems like operating systems and compilers.
+For example, in deadlock detection, processes may form a cycle of resource dependencies, leading to a deadlock.
+Similarly, in build systems (like compiling code), if modules depend on each other in a circular manner, it creates a cycle that prevents successful compilation.
+Detecting such cycles helps in preventing system failures.
+
+\item What are the limitations of BFS for cycle detection?
+
+\textbf{Answer:}
+BFS requires additional memory for storing nodes in a queue, which can be significant for large graphs.
+Also, BFS is less intuitive compared to DFS for detecting cycles because it requires explicit parent tracking.
+In very large or dense graphs, BFS may consume more memory than DFS.
+
+\item How would the approach change for directed graphs?
+
+\textbf{Answer:}
+In directed graphs, parent tracking is not sufficient to detect cycles.
+Instead, we use DFS with a recursion stack or Kahn’s algorithm.
+A cycle is detected if a node is revisited while it is still in the recursion stack, indicating a back edge in the directed graph.
+
+\end{enumerate}
+
+\end{enumerate}
+
+\chapter{Experiment 17: Connected Components using BFS}
+\section*{Problem Statement}
+To find all connected components in an undirected graph using BFS.
+
+
+\section*{Description}
+A connected component in an undirected graph is a group of vertices such that each vertex is reachable from every other vertex in the group.
+This algorithm uses Breadth First Search (BFS) to traverse the graph.
+Starting from an unvisited node, BFS visits all reachable nodes and marks them as part of the same connected component.
+By repeating this process for all unvisited nodes, we can identify all connected components in the graph.
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Breadth First Search (BFS) Traversal}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of vertices $n$ and edges
+\State Create adjacency list for the graph
+\State Initialize visited array as false for all vertices
+\State Choose starting node
+\State Create an empty queue
+\State Push starting node into queue
+\State Mark starting node as visited
+
+\While{queue is not empty}
+    \State Remove front node from queue
+    \State Visit (print) the node
+    \For{each adjacent node}
+        \If{adjacent node is not visited}
+            \State Mark it as visited
+            \State Push adjacent node into queue
+        \EndIf
+    \EndFor
+\EndWhile
+
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+void bfs(int start, vector<vector<int>>& adj, vector<bool>& visited){
+    queue<int> q;
+    q.push(start);
+    visited[start] = true;
+
+    while(!q.empty()){
+        int node = q.front();
+        q.pop();
+        cout << node << " ";
+
+        for(int nbr : adj[node]){
+            if(!visited[nbr]){
+                visited[nbr] = true;
+                q.push(nbr);
+            }
+        }
+    }
+}
+
+int main() {
+    int n, m;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> m;
+
+    vector<vector<int>> adj(n);
+
+    cout << "Enter edges (u v):\n";
+    for(int i = 0; i < m; i++){
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u); // remove this for directed graph
+    }
+
+    int start;
+    cout << "Enter starting node: ";
+    cin >> start;
+
+    vector<bool> visited(n, false);
+
+    cout << "BFS Traversal: ";
+    bfs(start, adj, visited);
+
+    return 0;
+}
+\end{lstlisting}
+ Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{cyclecomp.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{All connected components in an undirected graph using BFS: Priyanshu Anand Laptop}
+\end{center}
+
+
+\section*{\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain the concept of connected components in detail.
+
+\textbf{Answer:}
+A connected component in an undirected graph is a group of vertices such that every vertex in the group is reachable from every other vertex.
+If a graph has multiple such groups that are not connected to each other, it is called a disconnected graph.
+Finding connected components helps in understanding the structure of the graph and identifying isolated subgraphs.
+
+\item How does BFS help in finding connected components?
+
+\textbf{Answer:}
+BFS is used to traverse all nodes reachable from a given starting node.
+By repeatedly applying BFS on unvisited nodes, we can identify all connected components.
+Each BFS traversal marks one complete connected component, ensuring all vertices in that component are visited.
+
+\item Compare BFS with Union-Find for connected components.
+
+\textbf{Answer:}
+BFS explicitly traverses the graph and marks visited nodes, making it useful for traversal-based applications.
+Union-Find, on the other hand, is a disjoint set data structure that efficiently merges sets and finds components.
+Union-Find is faster for dynamic connectivity problems, while BFS is better for visualization and traversal.
+
+\item Explain a real-world application of connected components.
+
+\textbf{Answer:}
+In social networks, connected components represent groups of users who are connected through friendships.
+In computer networks, they represent isolated subnetworks.
+In image processing, connected components are used to detect objects in images.
+
+\item What are the challenges in large-scale graphs?
+
+\textbf{Answer:}
+In large graphs with millions of nodes, BFS can become memory-intensive due to queue usage.
+Additionally, traversing each node multiple times may be computationally expensive.
+Parallel algorithms and distributed systems are often used to handle such large graphs efficiently.
+
+\end{enumerate}
+
+\end{enumerate}
+...
+
+\chapter{Experiment 18: Cycle Detection using DFS}
+
+\section*{Problem Statement}
+To check whether a given undirected graph contains a cycle using DFS.
+
+\section*{Description}
+This algorithm uses Depth First Search (DFS) to detect cycles in an undirected graph.
+DFS explores nodes deeply before backtracking. A cycle is detected if during traversal,
+a visited node is encountered again that is not the parent of the current node.
+
+\textbf{Time Complexity:} $O(V + E)$
+
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Cycle Detection using DFS}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of vertices $n$ and edges
+\State Create adjacency list for the graph
+\State Initialize visited array as false for all vertices
+
+\For{each vertex $i$ from $0$ to $n-1$}
+    \If{vertex is not visited}
+        \State Call DFS for vertex $i$ with parent as -1
+    \EndIf
+\EndFor
+
+\State Define DFS(node, parent)
+\State Mark node as visited
+\For{each adjacent node}
+    \If{adjacent node is not visited}
+        \State Call DFS(adjacent node, current node)
+    \Else
+        \If{adjacent node is not parent}
+            \State Cycle is detected
+            \State Stop
+        \EndIf
+    \EndIf
+\EndFor
+
+\State No cycle found
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool dfs(int node, int parent, vector<vector<int>>& adj, vector<bool>& visited){
+    visited[node] = true;
+
+    for(int neighbor : adj[node]){
+        if(!visited[neighbor]){
+            if(dfs(neighbor, node, adj, visited))
+                return true;
+        }
+        else if(neighbor != parent){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool isCycle(int n, vector<vector<int>>& adj){
+    vector<bool> visited(n, false);
+
+    for(int i = 0; i < n; i++){
+        if(!visited[i]){
+            if(dfs(i, -1, adj, visited))
+                return true;
+        }
+    }
+    return false;
+}
+
+int main(){
+    int n, m;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> m;
+
+    vector<vector<int>> adj(n);
+
+    cout << "Enter edges (u v):\n";
+    for(int i = 0; i < m; i++){
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    if(isCycle(n, adj))
+        cout << "Cycle Detected\n";
+    else
+        cout << "No Cycle\n";
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{dfscycle.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Cycle Detection using DFS: priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain in detail how DFS detects a cycle in an undirected graph.
+
+\textbf{Answer:}
+In DFS-based cycle detection, the graph is explored deeply using recursion.
+Each node keeps track of its parent node during traversal.
+If we encounter a node that has already been visited and is not the parent of the current node,
+it indicates the presence of a cycle.
+This happens because there exists an alternate path to reach that node, forming a loop.
+
+\item Compare DFS and BFS for cycle detection in terms of implementation and efficiency.
+
+\textbf{Answer:}
+Both DFS and BFS can detect cycles with the same time complexity $O(V + E)$.
+However, DFS is generally preferred because it uses recursion and is more memory efficient.
+BFS requires a queue and explicit parent tracking.
+DFS is easier to implement for cycle detection, especially in directed graphs.
+
+\item Explain a real-life scenario where DFS cycle detection is useful.
+
+\textbf{Answer:}
+DFS cycle detection is widely used in detecting circular dependencies in software systems.
+For example, in package management systems, if one package depends on another in a circular way,
+it creates a cycle that must be detected and resolved.
+It is also used in deadlock detection in operating systems.
+
+\item What are the limitations of DFS for cycle detection?
+
+\textbf{Answer:}
+DFS may cause stack overflow in very deep graphs due to recursion.
+It also does not guarantee shortest path discovery.
+Additionally, debugging recursive DFS implementations can be more complex.
+
+\item How does cycle detection differ in directed graphs?
+
+\textbf{Answer:}
+In directed graphs, parent tracking is not sufficient.
+Instead, we use a recursion stack to detect cycles.
+If a node is revisited while still in the recursion stack,
+it indicates a cycle.
+This approach differs from undirected graphs where parent checking is enough.
+
+\end{enumerate}
+\end{enumerate}
+
+\chapter{Experiment 19 : Graph Connectivity using DFS}
+
+\section*{Problem Statement}
+To check whether a given graph is connected or not using DFS.
+
+\section*{Description}
+A graph is said to be connected if there exists a path between every pair of vertices.
+This algorithm uses Depth First Search (DFS) to traverse the graph starting from a node.
+If all vertices are visited after traversal, the graph is connected; otherwise, it is disconnected.
+\textbf{Time Complexity:} $O(V + E)$
+
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Graph Connectivity using DFS}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of vertices $n$ and edges
+\State Create adjacency list for the graph
+\State Initialize visited array as false for all vertices
+\State Call DFS for starting node (0)
+
+\State Define DFS(node)
+\State Mark node as visited
+\For{each adjacent node}
+    \If{adjacent node is not visited}
+        \State Call DFS(adjacent node)
+    \EndIf
+\EndFor
+
+\For{each vertex}
+    \If{any vertex is not visited}
+        \State Graph is not connected
+        \State Stop
+    \EndIf
+\EndFor
+
+\State Graph is connected
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(int node, vector<vector<int>>& adj, vector<bool>& visited){
+    visited[node] = true;
+
+    for(int neighbor : adj[node]){
+        if(!visited[neighbor]){
+            dfs(neighbor, adj, visited);
+        }
+    }
+}
+
+bool isConnected(int n, vector<vector<int>>& adj){
+    vector<bool> visited(n, false);
+
+    dfs(0, adj, visited);
+
+    for(int i = 0; i < n; i++){
+        if(!visited[i])
+            return false;
+    }
+    return true;
+}
+
+int main(){
+    int n, m;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> m;
+
+    vector<vector<int>> adj(n);
+
+    cout << "Enter edges (u v):\n";
+    for(int i = 0; i < m; i++){
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    if(isConnected(n, adj))
+        cout << "Graph is Connected\n";
+    else
+        cout << "Graph is Not Connected\n";
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{dfsconnect.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Graph Connectivity using DFS: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain how DFS helps to check the connectivity of the graph.
+
+\textbf{Answer:}
+DFS starts from a node and explores all reachable vertices by visiting adjacent nodes recursively.
+If after DFS traversal all vertices are marked as visited, it means every vertex is reachable from the starting node, and hence the graph is connected.
+If any vertex remains unvisited, the graph is disconnected.
+
+\item Compare DFS and BFS for checking connectivity.
+
+\textbf{Answer:}
+Both DFS and BFS can be used to check graph connectivity with the same time complexity $O(V + E)$.
+DFS uses recursion and is more memory-efficient as it stores only the current path.
+BFS uses a queue and explores level by level, which may consume more memory.
+DFS is generally simpler to implement for connectivity checking.
+
+\item What is a connected graph in real-world applications?
+
+\textbf{Answer:}
+In real-world systems, a connected graph represents a system where all components are reachable.
+For example, in a computer network, connectivity ensures all devices can communicate.
+In transportation systems, it ensures all locations are accessible.
+
+\item What are the limitations of DFS in connectivity checking?
+
+\textbf{Answer:}
+DFS may cause stack overflow in very large graphs due to deep recursion.
+It also does not provide shortest path information.
+Additionally, DFS traversal depends on the starting node, though connectivity result remains correct.
+
+\item How can this algorithm be extended for disconnected graphs?
+
+\textbf{Answer:}
+To handle disconnected graphs, DFS can be run from every unvisited node.
+Each DFS traversal will identify a separate connected component.
+This approach helps in counting the number of connected components in the graph.
+
+
+\end{enumerate}
+...
+
+\chapter{Experiment 20: Matrix Chain Multiplication}
+
+\section*{Problem Statement}
+To find the minimum number of scalar multiplications required to multiply a chain of matrices using dynamic programming.
+
+\section*{Description}
+Matrix Chain Multiplication is an optimization problem that determines the most efficient way to multiply a sequence of matrices.
+Since matrix multiplication is associative, different parenthesizations can lead to different computation costs.
+The goal is to find the optimal order that minimizes the total number of scalar multiplications.
+
+\textbf{Time Complexity:} $O(n^3)$
+
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Matrix Chain Multiplication}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of matrices $n$
+\State Read array of dimensions $arr[0 \ldots n]$
+\State Create a 2D array $dp[n][n]$ and initialize all values to 0
+
+\For{chain length from 2 to $n-1$}
+    \For{each starting index $i$}
+        \State Compute ending index $j$
+        \State Set $dp[i][j]$ to a large value
+        \For{each possible partition point $k$}
+            \State Compute cost = $dp[i][k] + dp[k+1][j] + arr[i-1] \times arr[k] \times arr[j]$
+            \State Update $dp[i][j]$ with minimum cost
+        \EndFor
+    \EndFor
+\EndFor
+
+\State Output $dp[1][n-1]$ as minimum cost
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+int matrixChain(vector<int>& arr, int n){
+    vector<vector<int>> dp(n, vector<int>(n, 0));
+
+    for(int len = 2; len < n; len++){
+        for(int i = 1; i < n - len + 1; i++){
+            int j = i + len - 1;
+            dp[i][j] = INT_MAX;
+
+            for(int k = i; k < j; k++){
+                int cost = dp[i][k] + dp[k+1][j] 
+                         + arr[i-1] * arr[k] * arr[j];
+
+                dp[i][j] = min(dp[i][j], cost);
+            }
+        }
+    }
+
+    return dp[1][n-1];
+}
+
+int main(){
+    int n;
+    cout << "Enter number of matrices: ";
+    cin >> n;
+
+    vector<int> arr(n+1);
+
+    cout << "Enter dimensions array:\n";
+    for(int i = 0; i <= n; i++){
+        cin >> arr[i];
+    }
+
+    cout << "Minimum number of multiplications: "
+         << matrixChain(arr, n+1) << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{matrix.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Matrix Chain Multiplication Output: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain Matrix Chain Multiplication problem in detail.
+
+\textbf{Answer:}
+Matrix Chain Multiplication is a classical optimization problem where the objective is to determine the most efficient way to multiply a sequence of matrices.
+Although matrix multiplication is associative, meaning $(AB)C = A(BC)$, the number of scalar multiplications required can differ significantly depending on how the matrices are grouped.
+The problem is to find the optimal parenthesization that minimizes the total computation cost.
+
+\item Why is dynamic programming used in this problem?
+
+\textbf{Answer:}
+This problem exhibits overlapping subproblems and optimal substructure properties.
+The same subproblems (multiplying smaller chains of matrices) are solved multiple times.
+Dynamic programming stores these results in a table, avoiding redundant computations and improving efficiency from exponential to polynomial time.
+
+\item Explain a real-life application of Matrix Chain Multiplication.
+
+\textbf{Answer:}
+This problem is used in database query optimization, where multiple table joins are performed.
+The order of joining tables affects performance significantly.
+By choosing the optimal order using matrix chain multiplication logic, query execution time can be reduced.
+
+\item Why does greedy approach fail for this problem?
+
+\textbf{Answer:}
+A greedy approach selects the locally optimal multiplication at each step, but this does not guarantee a globally optimal solution.
+Choosing the smallest cost multiplication first may lead to higher total cost later, so all possible partitions must be considered using dynamic programming.
+
+\item What are the limitations of this algorithm?
+
+\textbf{Answer:}
+The algorithm has a time complexity of $O(n^3)$, which can be expensive for large inputs.
+It also requires $O(n^2)$ space for storing intermediate results.
+Despite this, it is much more efficient than brute-force approaches.
+
+\end{enumerate}
+
+
+\chapter{Experiment 21: Bellman-Ford Algorithm}
+
+\section*{Problem Statement}
+To find the shortest path from a source vertex to all other vertices in a weighted graph using the Bellman-Ford algorithm.
+
+\section*{Description}
+The Bellman-Ford algorithm is used to compute shortest paths from a single source vertex to all other vertices in a graph.
+It works even when the graph contains negative weight edges.
+The algorithm repeatedly relaxes all edges and can also detect the presence of negative weight cycles in the graph.
+
+\textbf{Time Complexity:} $O(V \times E)$
+
+\section*{Algorithm}
+\begin{algorithm}[H]
+\caption{Bellman-Ford Algorithm}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of vertices $V$ and edges $E$
+\State Read all edges with their weights
+\State Initialize distance array with a large value for all vertices
+\State Set distance of source vertex to 0
+
+\For{$i = 1$ to $V-1$}
+    \For{each edge (u, v, weight)}
+        \If{distance of u + weight is less than distance of v}
+            \State Update distance of v
+        \EndIf
+    \EndFor
+\EndFor
+
+\For{each edge (u, v, weight)}
+    \If{distance of u + weight is less than distance of v}
+        \State Negative cycle detected
+        \State Stop
+    \EndIf
+\EndFor
+
+\State Print shortest distances from source
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+struct Edge {
+    int u, v, w;
+};
+
+void bellmanFord(int V, vector<Edge>& edges, int src) {
+    vector<int> dist(V, 1e9);
+    dist[src] = 0;
+
+    for(int i = 0; i < V-1; i++){
+        for(auto e : edges){
+            if(dist[e.u] + e.w < dist[e.v]){
+                dist[e.v] = dist[e.u] + e.w;
+            }
+        }
+    }
+
+    for(auto e : edges){
+        if(dist[e.u] + e.w < dist[e.v]){
+            cout << "Negative Cycle Detected\n";
+            return;
+        }
+    }
+
+    cout << "Shortest distances from source:\n";
+    for(int i = 0; i < V; i++){
+        cout << i << " -> " << dist[i] << endl;
+    }
+}
+
+int main(){
+    int V, E;
+    cout << "Enter number of vertices and edges: ";
+    cin >> V >> E;
+
+    vector<Edge> edges(E);
+
+    cout << "Enter edges (u v weight):\n";
+    for(int i = 0; i < E; i++){
+        cin >> edges[i].u >> edges[i].v >> edges[i].w;
+    }
+
+    int src;
+    cout << "Enter source vertex: ";
+    cin >> src;
+
+    bellmanFord(V, edges, src);
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{bellmanford.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Bellman-Ford Algorithm Output: Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Advanced Viva Questions and Answers}
+
+\begin{enumerate}
+
+\item Explain the Bellman-Ford algorithm in detail.
+
+\textbf{Answer:}
+The Bellman-Ford algorithm computes the shortest path from a source vertex to all other vertices in a graph by repeatedly relaxing all edges.
+Relaxation means updating the shortest known distance to a vertex if a shorter path is found.
+The algorithm runs for $V-1$ iterations because the longest possible path without a cycle in a graph can have at most $V-1$ edges.
+After these iterations, it performs one additional pass to check for negative cycles.
+
+\item Why is Bellman-Ford preferred over Dijkstra in some cases?
+
+\textbf{Answer:}
+Bellman-Ford is preferred when the graph contains negative weight edges.
+Dijkstra’s algorithm assumes non-negative weights and fails when negative edges are present.
+Bellman-Ford can correctly compute shortest paths even with negative weights and can also detect negative cycles.
+
+\item Explain a real-world application of Bellman-Ford.
+
+\textbf{Answer:}
+Bellman-Ford is used in financial systems for detecting arbitrage opportunities in currency exchange.
+If a sequence of currency exchanges leads to profit, it forms a negative cycle in the graph.
+The algorithm detects such cycles, helping identify profitable trading opportunities.
+
+\item What are the limitations of Bellman-Ford?
+
+\textbf{Answer:}
+The main limitation of Bellman-Ford is its high time complexity of $O(V \times E)$, making it slower than Dijkstra for large graphs.
+It is not suitable for dense graphs where performance is critical.
+However, its ability to handle negative weights makes it valuable in specific scenarios.
+
+\item Why does Bellman-Ford run $V-1$ times?
+
+\textbf{Answer:}
+In a graph with $V$ vertices, the longest possible shortest path (without cycles) can contain at most $V-1$ edges.
+By relaxing all edges $V-1$ times, the algorithm ensures that the shortest paths are correctly computed for all vertices.
+Any further relaxation indicates the presence of a negative cycle.
+
+\end{enumerate}
+
+
+\chapter{Experiment 22: Longest Ascending Subsequence using Dynamic Programming}
+\justify
+\section*{Problem Statement}
+Given an array of $n$ integers, find the length of the longest strictly increasing (ascending) subsequence using dynamic programming. Also print the subsequence itself.
+
+\section*{Description}
+The Longest Ascending Subsequence (LIS) problem asks for the longest subsequence of a given sequence in which every element is strictly greater than the previous one.
+A subsequence is formed by deleting zero or more elements from the original array without changing the relative order of remaining elements.
+The dynamic programming approach creates an array $dp[]$ where $dp[i]$ stores the length of the longest increasing subsequence ending at index $i$.
+For each element, we look at all previous elements that are smaller and pick the one that gives the longest chain.
+After filling the $dp$ table, the maximum value in it gives the LIS length.
+To reconstruct the actual subsequence, a parent array is used to trace back the choices made at each step.
+
+\noindent
+\textbf{Time Complexity:} $O(n^2)$ \\
+\textbf{Space Complexity:} $O(n)$
+
+\section*{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Longest Ascending Subsequence using DP}
+\begin{algorithmic}[1]
+\State Start
+\State Read number of elements $n$
+\State Read array $A[0 \ldots n-1]$
+\State Initialize $dp[i] = 1$ for all $i$ (every element is a subsequence of length 1)
+\State Initialize $parent[i] = -1$ for all $i$
+\For{$i = 1$ to $n-1$}
+    \For{$j = 0$ to $i-1$}
+        \If{$A[j] < A[i]$ and $dp[j] + 1 > dp[i]$}
+            \State $dp[i] = dp[j] + 1$
+            \State $parent[i] = j$
+        \EndIf
+    \EndFor
+\EndFor
+\State Find index $k$ where $dp[k]$ is maximum
+\State Display $dp[k]$ as the LIS length
+\State Trace back from $k$ using $parent[]$ to print the subsequence
+\State Stop
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Program Code}
+\begin{lstlisting}
+// C++ Program to find Longest Ascending Subsequence using DP
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> arr(n);
+
+    cout << "Enter " << n << " elements:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    // dp[i] = length of LIS ending at index i
+    vector<int> dp(n, 1);
+    // parent[i] = previous index in the LIS ending at i
+    vector<int> parent(n, -1);
+
+    for (int i = 1; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            // if arr[j] is smaller and extending from j gives a longer chain
+            if (arr[j] < arr[i] && dp[j] + 1 > dp[i]) {
+                dp[i] = dp[j] + 1;
+                parent[i] = j;
+            }
+        }
+    }
+
+    // find the index with the maximum LIS length
+    int maxLen = 0, endIdx = 0;
+    for (int i = 0; i < n; i++) {
+        if (dp[i] > maxLen) {
+            maxLen = dp[i];
+            endIdx = i;
+        }
+    }
+
+    cout << "Length of Longest Ascending Subsequence: " << maxLen << endl;
+
+    // trace back the subsequence using parent array
+    vector<int> lis;
+    int idx = endIdx;
+    while (idx != -1) {
+        lis.push_back(arr[idx]);
+        idx = parent[idx];
+    }
+
+    // print in correct order (reverse of trace)
+    cout << "Subsequence: ";
+    for (int i = lis.size() - 1; i >= 0; i--) {
+        cout << lis[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+\end{lstlisting}
+
+\section*{Output}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{lis.png}
+\captionsetup{hypcap=false}
+\captionof{figure}{Output Longest Ascending Subsequence using DP : Priyanshu Anand Laptop}
+\end{center}
+
+\section*{Viva Questions and Answers}
+\begin{enumerate}
+    \item What is the difference between a subsequence and a subarray?
+
+\textbf{Answer:}
+A subarray is a contiguous block of elements from the original array, whereas a subsequence is formed by selecting elements in their original order but not necessarily contiguously.
+For example, in \{3, 1, 4, 2\}, \{3, 1\} is both a subarray and a subsequence, but \{3, 4\} is a subsequence only.
+
+    \item Why is dynamic programming needed instead of a greedy approach for LIS?
+
+\textbf{Answer:}
+A greedy approach that simply picks every element larger than the last chosen one may miss a better subsequence that starts with a smaller element.
+Dynamic programming considers all possible ending positions and all previous choices, guaranteeing the optimal solution.
+
+    \item How is the actual subsequence reconstructed from the DP table?
+
+\textbf{Answer:}
+A parent array records, for each index $i$, which earlier index contributed to the LIS ending at $i$.
+Starting from the index with the maximum $dp$ value, we follow the parent pointers backward to collect the subsequence, then reverse it.
+
+    \item Can the LIS problem be solved faster than $O(n^2)$?
+
+\textbf{Answer:}
+Yes. An optimized approach using binary search along with a temporary array can solve LIS in O($n \log n$) time.
+The idea is to maintain the smallest possible tail element for increasing subsequences of each length seen so far.
+\end{enumerate}
+\end{document}
+
+\end{document}
